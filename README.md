@@ -21,4 +21,4 @@ fluency, and hands at-risk learners to a human teacher.
 2. Grades come from the rubric, not from confident wording.
 3. At-risk learners and grade appeals escalate to a human teacher.
 
-Project page: <https://0x0addc001.github.io/EduAgent/>
+Project page: <https://jerrylitech.github.io/EduAgent/>
