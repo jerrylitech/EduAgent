@@ -54,7 +54,8 @@
     .brand { display: flex; align-items: center; justify-self: start; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--ink); color: var(--ink); font: 700 .82rem/1 "Consolas", monospace; }
     .brand strong { display: block; font-family: "Constantia", "Iowan Old Style", Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
-    .nav { display: flex; justify-content: center; gap: 34px; }
+    .nav { display: flex; justify-content: center; gap: 24px; }
+    @media (max-width: 1100px) { .nav { display: none; } }
     .nav a { position: relative; color: var(--ink); font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", serif; font-size: .82rem; font-weight: 550; letter-spacing: 0; text-decoration: none; text-transform: none; }
     .nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
     .nav a:hover::after, .nav a:focus-visible::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -137,8 +138,14 @@
         <span><strong>Jialiang Li’s EduAgent</strong></span>
       </a>
       <nav class="nav" aria-label="Project navigation">
-        <a href="#design" data-en="Design" data-zh="设计">Design</a>
-        <a href="#loop" data-en="Mechanism" data-zh="机制">Mechanism</a>
+        <a href="#data" data-en="Data" data-zh="数据">Data</a>
+        <a href="#model" data-en="Model" data-zh="模型">Model</a>
+        <a href="#training" data-en="Training" data-zh="训练">Training</a>
+        <a href="#inference" data-en="Inference" data-zh="推理">Inference</a>
+        <a href="#harness" data-en="Harness" data-zh="Harness">Harness</a>
+        <a href="#eval" data-en="Eval" data-zh="评测">Eval</a>
+        <a href="#safety" data-en="Safety" data-zh="安全">Safety</a>
+        <a href="#ops" data-en="Ops" data-zh="运维">Ops</a>
       </nav>
       <div class="controls">
         <button class="control" type="button" data-language><span data-language-current="en">EN</span><span class="language-divider">/</span><span data-language-current="zh">中文</span></button>
@@ -202,38 +209,43 @@
         </div>
       </div>
       <div class="stages">
-        <article class="stage">
+        <article class="stage" id="data">
           <div class="stage-index">01 / DATA</div>
           <h3 data-en="Course materials" data-zh="课程材料">Course materials</h3>
           <p data-en="Slides, textbooks, rubrics and the learner's own submissions." data-zh="课件、教材、量规与学生自己的作业。">Slides, textbooks, rubrics and the learner's own submissions.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="model">
           <div class="stage-index">02 / MODEL</div>
           <h3 data-en="Tutor model" data-zh="辅导模型">Tutor model</h3>
           <p data-en="An LLM plus retrieval over the curriculum, with citations." data-zh="大模型 + 课程检索，回答带引用。">An LLM plus retrieval over the curriculum, with citations.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="training">
           <div class="stage-index">03 / TRAIN</div>
           <h3 data-en="Tutoring behaviour" data-zh="辅导行为">Tutoring behaviour</h3>
           <p data-en="SFT on tutoring dialogues, DPO on pedagogy preferences." data-zh="辅导对话 SFT，教学偏好 DPO。">SFT on tutoring dialogues, DPO on pedagogy preferences.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="inference">
           <div class="stage-index">04 / INFER</div>
           <h3 data-en="Streaming hints" data-zh="流式提示">Streaming hints</h3>
           <p data-en="Streaming explanations and step-by-step hints, never the final answer first." data-zh="流式讲解与分步提示，不先给最终答案。">Streaming explanations and step-by-step hints, never the final answer first.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="harness">
           <div class="stage-index">05 / HARNESS</div>
           <h3 data-en="LMS and grading" data-zh="学习平台与评分">LMS and grading</h3>
           <p data-en="LMS, grading, scheduling and plagiarism tools." data-zh="学习平台、评分、排课与查重工具。">LMS, grading, scheduling and plagiarism tools.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="eval">
           <div class="stage-index">06 / EVAL</div>
           <h3 data-en="Learning gain" data-zh="学习增益">Learning gain</h3>
           <p data-en="Answer correctness, hint quality, and pre/post assessment gain." data-zh="答案正确性、提示质量与前后测增益。">Answer correctness, hint quality, and pre/post assessment gain.</p>
         </article>
-        <article class="stage">
-          <div class="stage-index">07 / OPS</div>
+        <article class="stage" id="safety">
+          <div class="stage-index">07 / SAFETY</div>
+          <h3 data-en="Minor-safety and cheating drills" data-zh="未成年人安全与作弊演练">Minor-safety and cheating drills</h3>
+          <p data-en="Red teams probe minor-unsafe content and answer-leak cheating; blue teams verify age gates and pedagogy guards before release." data-zh="红队试探未成年人不宜内容与泄题作弊；蓝队在上线前校验年龄门槛与教学护栏。">Red teams probe minor-unsafe content and answer-leak cheating; blue teams verify age gates and pedagogy guards before release.</p>
+        </article>
+        <article class="stage" id="ops">
+          <div class="stage-index">08 / OPS</div>
           <h3 data-en="Class-level ops" data-zh="班级级运维">Class-level ops</h3>
           <p data-en="Class SLOs, safeguarding alerts and teacher review queues." data-zh="班级 SLO、安全告警与教师复核队列。">Class SLOs, safeguarding alerts and teacher review queues.</p>
         </article>
